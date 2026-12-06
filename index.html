@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pirate hunters</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;max-width:1000px;margin:40px auto;padding:0 22px;line-height:1.5}img{max-width:100%;height:auto}button{background:#635bdb;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}input,textarea,select{padding:9px;border:1px solid #ccc;border-radius:6px;max-width:100%;font:inherit}input[type=checkbox],input[type=radio],input[type=range]{width:auto;accent-color:#635bdb}.field-label{display:block;margin:0 0 6px;font-size:.9em}.choice-label{display:flex;align-items:center;gap:7px;margin:7px 0}.choice-group{border:1px solid #ddd;border-radius:7px;padding:12px}.columns-inner{display:grid;grid-template-columns:1fr 1fr;gap:12px}.column-box,.form-placeholder,.container-inner{border:1px dashed #ddd;padding:15px;border-radius:7px}.form-title{font-weight:bold;margin-bottom:12px}.drop-hint{color:#999;font-size:12px}.spacer-node{height:40px}.canvas-node{padding:9px;margin-bottom:8px;border:1px solid transparent;border-radius:4px}.canvas-node h1,.canvas-node p{margin:0}.canvas-node input:not([type=checkbox]):not([type=radio]):not([type=range]),.canvas-node textarea,.canvas-node select{display:block;width:100%;max-width:360px}.canvas-node .canvas-node{margin:6px 0}.canvas-node.selected{border-color:transparent}.canvas-node .columns-inner{display:grid;grid-template-columns:1fr 1fr;gap:12px}a{color:#5d56cf}@media(max-width:600px){body{margin:18px auto}.columns-inner{grid-template-columns:1fr}}.site-navigation{display:flex;flex-wrap:wrap;gap:16px;padding:12px 0 20px;margin-bottom:20px;border-bottom:1px solid #e7e7ef}.site-navigation a{text-decoration:none;font-size:14px}.site-navigation a[aria-current=page]{font-weight:bold;color:#302a9c}.shared-header{padding:16px 20px;margin:0 0 20px;background:#f4f3ff;border-radius:10px;font-size:20px;font-weight:700}.shared-footer{padding:18px 0;margin-top:40px;border-top:1px solid #e7e7ef;color:#737b8d;font-size:13px}</style></head><body><nav class="site-navigation"><a href="index.html" aria-current="page">Home</a></nav><div class="canvas-node" data-cm-id="2" data-id="2" style="text-align:center;color:#202a3b;font-size:32px;"><h1>Pirate Hunters</h1></div>
+<div class="canvas-node" data-cm-id="4" data-id="4" style="text-align:center;color:#202a3b;font-size:21px;background:#ffffff;"><p>we and our mision</p></div>
+<div class="canvas-node" data-cm-id="5" data-id="5" style="text-align:left;color:#202a3b;font-size:14px;"><p>we offer a free API for a list of pirating websites. the API isn&#39;t open for everyone, but you can contact us at pirate.hunters.contact@atomicmail.io. have a title to search for? fill in the form:</p></div>
+<div class="canvas-node selected" data-cm-id="6" data-id="6" style="text-align:left;color:#202a3b;font-size:14px;"><a href="https://forms.gle/iXDG99znXsbvAGrY9">google form</a></div></body><script>(function(){
+      const rules=[],vars=Object.create(null);
+      function arithmetic(source){
+        const tokens=source.match(/\d+(?:\.\d+)?|[()+\-*/%]/g)||[];
+        if(tokens.join('')!==source.replace(/\s+/g,''))throw new Error('Invalid arithmetic expression');
+        let i=0;
+        function factor(){const t=tokens[i++];if(t==='+')return factor();if(t==='-')return -factor();if(t==='('){const v=expr();if(tokens[i++]!==')')throw new Error('Missing )');return v}if(t===undefined||!/^\d+(?:\.\d+)?$/.test(t))throw new Error('Expected a number');return Number(t)}
+        function term(){let v=factor();while(['*','/','%'].includes(tokens[i])){const op=tokens[i++],n=factor();if((op==='/'||op==='%')&&n===0)throw new Error('Division by zero');v=op==='*'?v*n:op==='/'?v/n:v%n}return v}
+        function expr(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],n=term();v=op==='+'?v+n:v-n}return v}
+        const result=expr();if(i!==tokens.length||!Number.isFinite(result))throw new Error('Invalid arithmetic expression');return result
+      }
+      function resolve(raw){
+        const s=String(raw??'').trim();
+        const elementRef=s.match(/^\{(?:text\s+from|טקסט\s+מ)\s*#?(\d+)\}$/i);
+        if(elementRef)return valueOf(elementRef[1]);
+        if(s.startsWith('$')){
+          const name=s.slice(1);
+          if(!Object.prototype.hasOwnProperty.call(vars,name))throw new Error('Unknown variable: '+name);
+          return vars[name];
+        }
+        if(s.length>=2&&((s[0]==='"'&&s[s.length-1]==='"')||(s[0]==="'"&&s[s.length-1]==="'")))return s.slice(1,-1);
+        if(/^#-?\d+(?:\.\d+)?$/.test(s))return Number(s.slice(1));
+        if(s.startsWith('(')&&s.endsWith(')'))return arithmetic(s.slice(1,-1));
+        return raw;
+      }
+      function valueOf(id){const el=document.querySelector('[data-cm-id="'+id+'"]');if(!el)return '';const input=el.querySelector('input,textarea,select')||el;return input.value!==undefined?input.value:el.textContent.trim()}
+      function run(r){
+        try{
+          if(r.condition){const actual=valueOf(r.condition.target),expected=resolve(r.condition.value),ok=r.condition.op==='equals'?actual==expected:r.condition.op==='not-equals'?actual!=expected:String(actual).includes(String(expected));if(!ok)return}
+          if(r.action==='variable'){const name=String(r.variableName||'').trim();if(!/^[A-Za-z_\u0590-\u05FF][\w\u0590-\u05FF]*$/.test(name))throw new Error('Invalid variable name');vars[name]=resolve(r.value);return}
+          const value=resolve(r.value),el=document.querySelector('[data-cm-id="'+r.target+'"]');
+          switch(r.action){case'alert':alert(value);break;case'text':if(el)el.textContent=value;break;case'show':if(el)el.style.display='';break;case'hide':if(el)el.style.display='none';break;case'background':if(el)el.style.backgroundColor=value;break;case'open':window.open(String(value),'_blank','noopener');break}
+        }catch(error){console.error('Cli-Mate logic error:',error);alert('Cli-Mate: '+error.message)}
+      }
+      rules.forEach(r=>{if(r.event==='load'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>run(r),{once:true});else run(r);return}const el=document.querySelector('[data-cm-id="'+r.eventTarget+'"]');if(el)el.addEventListener(r.event==='click'?'click':'change',()=>run(r))});
+    })();<\/script></html>
